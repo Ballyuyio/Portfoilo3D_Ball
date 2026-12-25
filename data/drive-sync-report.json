@@ -1,0 +1,45 @@
+{
+  "scannedAt": "2026-12-25T09:31:29.080Z",
+  "sourceRoot": "D:\\WorkingModelmage",
+  "sourceSafety": "READ-ONLY scan & copy. Zero files modified/deleted in source folder.",
+  "pendingVerifiedManifest": [],
+  "unmappedWebReady": [],
+  "unsupportedNew": [
+    {
+      "file": "labroom_vedio/Iowa.avi",
+      "ext": ".avi",
+      "sizeMB": 1785.73,
+      "mtime": "2026-12-01",
+      "reason": "Uncompressed .avi (not browser-playable — convert to H.264 .mp4 first)"
+    },
+    {
+      "file": "labroom_vedio/KongAung_1.avi",
+      "ext": ".avi",
+      "sizeMB": 2230.67,
+      "mtime": "2026-12-24",
+      "reason": "Uncompressed .avi (not browser-playable — convert to H.264 .mp4 first)"
+    },
+    {
+      "file": "labroom_vedio/KongAung_2.avi",
+      "ext": ".avi",
+      "sizeMB": 1785.73,
+      "mtime": "2026-12-24",
+      "reason": "Uncompressed .avi (not browser-playable — convert to H.264 .mp4 first)"
+    },
+    {
+      "file": "labroom_vedio/KongAung_3.avi",
+      "ext": ".avi",
+      "sizeMB": 1785.73,
+      "mtime": "2026-12-24",
+      "reason": "Uncompressed .avi (not browser-playable — convert to H.264 .mp4 first)"
+    }
+  ],
+  "skippedFrameDumpDirs": {
+    "labroom_vedio/AungChibi": 300,
+    "labroom_vedio/FinalAnima": 731,
+    "labroom_vedio/FinalAnima/New folder": 144,
+    "labroom_vedio/Iowa": 300,
+    "labroom_vedio/LED_BULB": 205,
+    "labroom_vedio/Submarine": 300
+  }
+}

@@ -1,7 +1,7 @@
 /**
  * STREET WALL — Main Application Controller
- * Renders 119 Beauty Renders, 19 Before/After Sliders, 53 Workflow Breakdowns,
- * 26 Separated H.264 Motion Clips, 30 Project Dossiers (#/work/[slug]),
+ * Renders 130 Beauty Renders, 23 Before/After Sliders, 60 Workflow Breakdowns,
+ * 27 Separated H.264 Motion Clips, 33 Project Dossiers (#/work/[slug]),
  * EN/TH Bilingual Dictionary, Lightbox & Motion Theater Modals, and Validated Contact Form.
  */
 (function () {
@@ -22,6 +22,7 @@
     const clipMap = new Map();
     DATA.projects.forEach(p => {
       (p.renders || []).forEach(r => {
+        if (!r.project) r.project = p.slug;
         if (!r.projectTitle) r.projectTitle = p.title;
         if (!r.projectTitleTh) r.projectTitleTh = p.titleTh;
         if (!r.category) r.category = p.category;
@@ -29,6 +30,7 @@
         if (!r.software) r.software = p.software;
       });
       (p.workflow || []).forEach(w => {
+        if (!w.project) w.project = p.slug;
         if (!w.projectTitle) w.projectTitle = p.title;
         if (!w.projectTitleTh) w.projectTitleTh = p.titleTh;
         if (!w.accent) w.accent = p.accent;
@@ -36,6 +38,7 @@
       });
       (p.beforeAfter || []).forEach(b => baMap.set(b.id, b));
       (p.animations || []).forEach(a => {
+        if (!a.project) a.project = p.slug;
         if (!a.projectTitle) a.projectTitle = p.title;
         if (!a.projectTitleTh) a.projectTitleTh = p.titleTh;
         clipMap.set(a.id, a);
@@ -87,8 +90,8 @@
       heroHeadline: 'PATANAWAN JARUNONGKRAN',
       heroRole: '3D Character, Prop & Game Environment Artist — Modeling, Retopology, PBR Lookdev, Maya Rigging & Real-Time Animation',
       heroBio: 'Media Technology (Game Development) undergraduate at King Mongkut\'s University of Technology Thonburi. Turning raw polygons and ZBrush sculpts into production-ready characters, vehicles, weapons, and game worlds with Autodesk Maya, Substance 3D Painter, and Unity.',
-      heroBtnRenders: 'EXPLORE 119 RENDERS',
-      heroBtnMotion: 'WATCH 26 MOTION CLIPS',
+      heroBtnRenders: 'EXPLORE 130 RENDERS',
+      heroBtnMotion: 'WATCH 27 MOTION CLIPS',
       statRenders: 'Final Beauty Renders',
       statSliders: 'Wire vs Beauty Sliders',
       statMotion: 'Playable Reels & Cycles',
@@ -98,13 +101,13 @@
       rendersTitle: 'FINAL BEAUTY WALL',
       rendersSub: 'High-resolution studio beauty shots, game characters, hard-surface vehicles, PBR combat weapons, and stylized islands pulled directly from clean lookdev passes. Click any frame for Lightbox inspection.',
       workflowTitle: 'TOPOLOGY, RIGGING & LOOKDEV',
-      workflowSub: 'Combined production proof inside one unified pipeline section: drag the 19 camera-matched Before/After wireframe sliders or filter all 53 ordered Maya, ZBrush, Substance 3D, and Unity engine captures.',
-      wfTabAll: 'ALL WORKFLOW (19 SLIDERS + 53 BREAKDOWNS)',
-      wfTabSliders: 'BEFORE / AFTER SLIDERS (19)',
-      wfTabPipe: 'ORDERED PIPELINE FEED (53)',
+      workflowSub: 'Combined production proof inside one unified pipeline section: drag the 23 camera-matched Before/After wireframe sliders or filter all 60 ordered Maya, ZBrush, Substance 3D, and Unity engine captures.',
+      wfTabAll: 'ALL WORKFLOW (23 SLIDERS + 60 BREAKDOWNS)',
+      wfTabSliders: 'BEFORE / AFTER SLIDERS (23)',
+      wfTabPipe: 'ORDERED PIPELINE FEED (60)',
       motionTitle: 'REELS, CYCLES & TURNTABLES',
-      motionSub: '26 H.264 native MP4 clips cleanly split into 5 subject groups. Posters stay static until clicked or activated, keeping GPU memory responsive.',
-      projectsTitle: 'ALL 30 PROJECT FILES',
+      motionSub: '27 H.264 native MP4 clips cleanly split into 5 subject groups. Posters stay static until clicked or activated, keeping GPU memory responsive.',
+      projectsTitle: 'ALL 33 PROJECT FILES',
       projectsSub: 'Browse complete grouped dossiers combining beauty renders, matched wireframes, polycounts, and animation clips per project.',
       aboutTitle: 'BEHIND THE SPRAY CAN',
       portraitLabel: 'Artist Portrait Slot',
@@ -156,7 +159,7 @@
       navRenders: 'ผลงานเรนเดอร์',
       navWorkflow: 'ขั้นตอนทำงาน',
       navMotion: 'แอนิเมชัน',
-      navProjects: 'รวม 30 โปรเจกต์',
+      navProjects: 'รวม 33 โปรเจกต์',
       navAbout: 'เกี่ยวกับฉัน',
       navContact: 'ติดต่อ',
       ctaHire: 'จ้างงาน / สมัครฝึกงาน',
@@ -165,8 +168,8 @@
       heroHeadline: 'ปฐณวรรณ จารุนงคราญ',
       heroRole: 'ศิลปินปั้นโมเดลตัวละคร พร็อพ และฉากเกม 3 มิติ — โครงสร้างตาข่าย PBR เท็กซ์เจอร์ ริกกิ้ง Maya และแอนิเมชันลงเอนจินจริง',
       heroBio: 'นักศึกษาสาขาเทคโนโลยีมีเดีย (เอกพัฒนาเกม) คณะสถาปัตยกรรมศาสตร์และการออกแบบ มจธ. เชี่ยวชาญการเปลี่ยนโมเดลปั้น ZBrush และ Maya ให้พร้อมใช้งานจริงในเกมทั้งริก คอนโทรล แอนิเมชัน และ PBR บน Unity / Roblox Studio',
-      heroBtnRenders: 'ชมผลงานเรนเดอร์ (119)',
-      heroBtnMotion: 'ดูแอนิเมชัน (26 คลิป)',
+      heroBtnRenders: 'ชมผลงานเรนเดอร์ (130)',
+      heroBtnMotion: 'ดูแอนิเมชัน (27 คลิป)',
       statRenders: 'ภาพเรนเดอร์สมบูรณ์',
       statSliders: 'สไลเดอร์เทียบ Wireframe',
       statMotion: 'คลิปแอนิเมชัน & เกมเพลย์',
@@ -176,13 +179,13 @@
       rendersTitle: 'กำแพงผลงานเรนเดอร์สมบูรณ์',
       rendersSub: 'รวมภาพเรนเดอร์ไฟนอลความละเอียดสูง ทั้งตัวละครเกม ยานพาหนะ อาวุธยุทธวิธี และฉากไดโอรามา คลิกที่ภาพเพื่อขยายตรวจสอบใน Lightbox',
       workflowTitle: 'ขั้นตอนเบื้องหลัง ริกกิ้ง และ WIREFRAME',
-      workflowSub: 'รวมหลักฐานการทำงานจริงไว้ในหมวดเดียว: เลื่อนชมสไลเดอร์เปรียบเทียบ Wireframe กับภาพจริง (19 คู่) และฟีดลำดับงานจาก Maya, ZBrush, Substance 3D Painter และ Unity (53 ภาพ)',
-      wfTabAll: 'แสดงทั้งหมด (19 สไลเดอร์ + 53 ขั้นตอน)',
-      wfTabSliders: 'สไลเดอร์ก่อน-หลัง (19)',
-      wfTabPipe: 'ฟีดลำดับการทำงาน (53)',
+      workflowSub: 'รวมหลักฐานการทำงานจริงไว้ในหมวดเดียว: เลื่อนชมสไลเดอร์เปรียบเทียบ Wireframe กับภาพจริง (23 คู่) และฟีดลำดับงานจาก Maya, ZBrush, Substance 3D Painter และ Unity (60 ภาพ)',
+      wfTabAll: 'แสดงทั้งหมด (23 สไลเดอร์ + 60 ขั้นตอน)',
+      wfTabSliders: 'สไลเดอร์ก่อน-หลัง (23)',
+      wfTabPipe: 'ฟีดลำดับการทำงาน (60)',
       motionTitle: 'แอนิเมชัน เกมเพลย์ และ เทิร์นเทเบิล',
-      motionSub: 'รวมคลิป MP4 (H.264) ทั้งหมด 26 คลิป แยกหมวดหมู่ตามโปรเจกต์อย่างชัดเจน โหลดเบาด้วยโปสเตอร์ก่อนกดเล่นจริง',
-      projectsTitle: 'คลังโปรเจกต์ทั้งหมด 30 ชุด',
+      motionSub: 'รวมคลิป MP4 (H.264) ทั้งหมด 27 คลิป แยกหมวดหมู่ตามโปรเจกต์อย่างชัดเจน โหลดเบาด้วยโปสเตอร์ก่อนกดเล่นจริง',
+      projectsTitle: 'คลังโปรเจกต์ทั้งหมด 33 ชุด',
       projectsSub: 'คลิกเข้าดูแฟ้มผลงานรายโปรเจกต์เพื่อชมภาพเรนเดอร์ โครงสร้าง Wireframe ค่า Polycount และคลิปแอนิเมชันในหน้าเดียว',
       aboutTitle: 'ทำความรู้จักผู้สร้างสรรค์',
       portraitLabel: 'พื้นที่สำหรับภาพถ่ายศิลปิน',
@@ -296,17 +299,20 @@
     return p ? String(p).replace(/\.(png|jpe?g)$/i, '-400.webp') : '';
   }
 
-  function renderThumbPicture(thumbPath, fallbackSrc, alt, width, height, sizes, loading, extraAttrs) {
+  function renderThumbPicture(thumbPath, fallbackSrc, alt, width, height, sizes, loading, extraAttrs, useWebp) {
     const tSrc = thumbPath || fallbackSrc || '';
     const fSrc = fallbackSrc || thumbPath || '';
-    const w800 = toWebp(tSrc);
-    const w400 = to400Webp(tSrc);
-    const srcsetVal = (w400 && w400 !== tSrc && w800 && w800 !== tSrc)
-      ? `${w400} 400w, ${w800} 800w`
-      : (w800 && w800 !== tSrc ? `${w800} 800w` : '');
-    const sourceTag = srcsetVal
-      ? `<source type="image/webp" srcset="${esc(srcsetVal)}" sizes="${esc(sizes || '(max-width: 767px) 92vw, 410px')}" />`
-      : '';
+    let sourceTag = '';
+    if (useWebp !== false) {
+      const w800 = toWebp(tSrc);
+      const w400 = to400Webp(tSrc);
+      const srcsetVal = (w400 && w400 !== tSrc && w800 && w800 !== tSrc)
+        ? `${w400} 400w, ${w800} 800w`
+        : (w800 && w800 !== tSrc ? `${w800} 800w` : '');
+      sourceTag = srcsetVal
+        ? `<source type="image/webp" srcset="${esc(srcsetVal)}" sizes="${esc(sizes || '(max-width: 767px) 92vw, 410px')}" />`
+        : '';
+    }
     const wAttr = width ? ` width="${esc(width)}"` : '';
     const hAttr = height ? ` height="${esc(height)}"` : '';
     const lAttr = loading ? ` loading="${esc(loading)}"` : '';
@@ -478,7 +484,7 @@
       return `
         <article class="art-card ${wideClass} reveal is-revealed">
           <div class="art-thumb-wrap" data-lb-idx="${idx}" style="${bgStyle}" tabindex="0" role="button" aria-label="${esc(localizedText(item.label, item.labelTh))}">
-            ${renderThumbPicture(item.thumb || item.src, item.src, item.alt || localizedText(item.label, item.labelTh), item.width, item.height, '(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 410px', 'lazy')}
+            ${renderThumbPicture(item.thumb || item.src, item.src, item.alt || localizedText(item.label, item.labelTh), item.width, item.height, '(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 410px', 'lazy', '', item.webp !== false)}
             <span class="hover-sticker">${esc(t('inspectSticker'))}</span>
           </div>
           <div class="art-card-body">
@@ -593,10 +599,10 @@
       <article class="ba-card">
         <div class="ba-slider" role="slider" tabindex="0" aria-label="${esc(title)} comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
           <div class="ba-layer-after">
-            ${renderThumbPicture(pair.afterThumb || pair.afterSrc, pair.afterSrc, `${pair.title} ${pair.afterLabel}`, pair.width, pair.height, '(max-width: 767px) 90vw, 590px', 'lazy')}
+            ${renderThumbPicture(pair.afterThumb || pair.afterSrc, pair.afterSrc, `${pair.title} ${pair.afterLabel}`, pair.width, pair.height, '(max-width: 767px) 90vw, 590px', 'lazy', '', pair.webp !== false)}
           </div>
           <div class="ba-layer-before">
-            ${renderThumbPicture(pair.beforeThumb || pair.beforeSrc, pair.beforeSrc, `${pair.title} ${pair.beforeLabel}`, pair.width, pair.height, '(max-width: 767px) 90vw, 590px', 'lazy')}
+            ${renderThumbPicture(pair.beforeThumb || pair.beforeSrc, pair.beforeSrc, `${pair.title} ${pair.beforeLabel}`, pair.width, pair.height, '(max-width: 767px) 90vw, 590px', 'lazy', '', pair.webp !== false)}
           </div>
           <span class="ba-tag ba-tag--before">${esc(pair.beforeLabel)}</span>
           <span class="ba-tag ba-tag--after">${esc(pair.afterLabel)}</span>
@@ -713,7 +719,7 @@
               ${item.isGif ? '<span class="wf-gif-badge">ANIMATED GIF</span>' : `<span class="art-dim-badge">${esc(item.width)}&times;${esc(item.height)}</span>`}
             </div>
             <div class="art-thumb-wrap" data-wf-idx="${idx}" style="${bgStyle}" tabindex="0" role="button" aria-label="${esc(localizedText(item.label, item.labelTh))}">
-              ${renderThumbPicture(item.thumb || item.src, item.src, item.alt || localizedText(item.label, item.labelTh), item.width, item.height, '(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 410px', 'lazy')}
+              ${renderThumbPicture(item.thumb || item.src, item.src, item.alt || localizedText(item.label, item.labelTh), item.width, item.height, '(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 410px', 'lazy', '', item.webp !== false)}
               <span class="hover-sticker">${esc(t('inspectSticker'))}</span>
             </div>
             <div class="art-card-body">
@@ -807,7 +813,7 @@
     return `
       <article class="motion-card" data-clip-id="${esc(clip.id)}">
         <div class="motion-stage" style="${bgStyle}">
-          ${renderThumbPicture(clip.thumb || clip.poster, clip.poster, clip.alt, clip.width, clip.height, '(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 410px', 'lazy', 'data-poster-img')}
+          ${renderThumbPicture(clip.thumb || clip.poster, clip.poster, clip.alt, clip.width, clip.height, '(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 410px', 'lazy', 'data-poster-img', clip.webp !== false)}
           <span class="motion-play-pill">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
             ${esc(t('playInline'))}
@@ -844,7 +850,7 @@
 
         const video = document.createElement('video');
         video.src = clip.src;
-        video.poster = toWebp(clip.poster);
+        video.poster = clip.webp === false ? clip.poster : toWebp(clip.poster);
         video.muted = true;
         video.loop = true;
         video.playsInline = true;
@@ -907,7 +913,7 @@
       return `
         <a href="#/work/${esc(proj.slug)}" class="dossier-card" style="--card-accent:${esc(proj.accent || '#FF1FA2')};">
           <div class="dossier-cover">
-            ${renderThumbPicture(cov.thumb || cov.src || '', cov.src || '', cov.alt || proj.title, cov.width || 800, cov.height || 450, '(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 310px', 'lazy')}
+            ${renderThumbPicture(cov.thumb || cov.src || '', cov.src || '', cov.alt || proj.title, cov.width || 800, cov.height || 450, '(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 310px', 'lazy', '', cov.webp !== false)}
             <div class="dossier-counts">
               ${rCount ? `<span class="dossier-count-chip">${rCount} Renders</span>` : ''}
               ${wCount ? `<span class="dossier-count-chip">${wCount} Workflow</span>` : ''}
@@ -976,7 +982,7 @@
         <div class="hero-poster-wrap" style="box-shadow:8px 8px 0 ${esc(proj.accent || '#FF1FA2')};">
           <div class="hero-stage" id="detailHeroImgWrap">
             ${heroMedia ? `<picture>
-              <source type="image/webp" srcset="${esc(heroMedia.thumb ? `${to400Webp(heroMedia.thumb)} 400w, ${toWebp(heroMedia.src)} ${heroMedia.width || 1280}w` : `${toWebp(heroMedia.src)} ${heroMedia.width || 1280}w`)}" sizes="(max-width: 1023px) 92vw, 760px" />
+              ${heroMedia.webp !== false ? `<source type="image/webp" srcset="${esc(heroMedia.thumb ? `${to400Webp(heroMedia.thumb)} 400w, ${toWebp(heroMedia.src)} ${heroMedia.width || 1280}w` : `${toWebp(heroMedia.src)} ${heroMedia.width || 1280}w`)}" sizes="(max-width: 1023px) 92vw, 760px" />` : ''}
               <img src="${esc(heroMedia.src)}" alt="${esc(heroMedia.alt || proj.title)}" width="${esc(heroMedia.width || 1280)}" height="${esc(heroMedia.height || 720)}" decoding="async" fetchpriority="high" />
             </picture>` : ''}
           </div>
@@ -1007,7 +1013,7 @@
           ${proj.renders.map((r, i) => `
             <article class="art-card">
               <div class="art-thumb-wrap" data-det-r="${i}" tabindex="0" role="button">
-                ${renderThumbPicture(r.thumb || r.src, r.src, r.alt || localizedText(r.label, r.labelTh), r.width, r.height, '(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 410px', 'lazy')}
+                ${renderThumbPicture(r.thumb || r.src, r.src, r.alt || localizedText(r.label, r.labelTh), r.width, r.height, '(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 410px', 'lazy', '', r.webp !== false)}
                 <span class="hover-sticker">${esc(t('inspectSticker'))}</span>
               </div>
               <div class="art-card-body">
@@ -1029,7 +1035,7 @@
                 ${w.isGif ? '<span class="wf-gif-badge">GIF</span>' : `<span class="art-dim-badge">${esc(w.width)}&times;${esc(w.height)}</span>`}
               </div>
               <div class="art-thumb-wrap" data-det-w="${i}" tabindex="0" role="button">
-                ${renderThumbPicture(w.thumb || w.src, w.src, w.alt || localizedText(w.label, w.labelTh), w.width, w.height, '(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 410px', 'lazy')}
+                ${renderThumbPicture(w.thumb || w.src, w.src, w.alt || localizedText(w.label, w.labelTh), w.width, w.height, '(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 410px', 'lazy', '', w.webp !== false)}
                 <span class="hover-sticker">${esc(t('inspectSticker'))}</span>
               </div>
               <h3 class="art-title">${esc(localizedText(w.label, w.labelTh))}</h3>
@@ -1222,7 +1228,7 @@
     if (img) {
       img.classList.remove('is-zoomed');
       if (zoomLabel) zoomLabel.textContent = 'ZOOM 1.65x';
-      const preferred = toWebp(item.src);
+      const preferred = item.webp === false ? item.src : toWebp(item.src);
       img.onerror = () => {
         img.onerror = null;
         if (item.src) img.src = item.src;
@@ -1233,7 +1239,9 @@
 
     const proj = item.project ? PROJECT_MAP.get(item.project) : null;
     const accent = item.accent || (proj && proj.accent) || '#1FD0E8';
-    const ambientBg = to400Webp(item.thumb || '') || toWebp(item.thumb || '') || item.thumb || item.src || '';
+    const ambientBg = item.webp === false
+      ? (item.thumb || item.src || '')
+      : (to400Webp(item.thumb || '') || toWebp(item.thumb || '') || item.thumb || item.src || '');
     applyModalAmbient(modal, 'lb', ambientBg, accent, img);
 
     if (hudRes) hudRes.textContent = `${item.width || '1920'} × ${item.height || '1080'}`;
@@ -1306,11 +1314,11 @@
 
     const proj = clip.project ? PROJECT_MAP.get(clip.project) : null;
     const accent = clip.accent || (proj && proj.accent) || '#FF1FA2';
-    const posterBg = toWebp(clip.poster) || clip.poster || '';
+    const posterBg = clip.webp === false ? (clip.poster || '') : (toWebp(clip.poster) || clip.poster || '');
     applyModalAmbient(modal, 'mv', posterBg, accent, null);
 
     if (video) {
-      video.poster = toWebp(clip.poster);
+      video.poster = clip.webp === false ? clip.poster : toWebp(clip.poster);
       video.src = clip.src;
       video.loop = true;
       video.playbackRate = 1.0;

@@ -53,14 +53,15 @@
 | `server.js` & `START_PORTFOLIO.bat` | Static server พอร์ต `3000` รองรับ `206 Partial Content` Video Streaming และบล็อกการเข้าถึง `/WorkingModelmage` & `/scripts` ผ่าน HTTP |
 | `public/favicon.svg` | ไอคอน SVG ลาย Stencil Monogram `BP` |
 
-### สถิติล่าสุดที่ตรวจสอบแล้ว (`data/asset-report.json`):
-- **Projects**: `30`
-- **Renders**: `140`
-- **Workflow Breakdowns**: `54` (รวม Animated Wireframe GIF 2 ไฟล์: `Chibi_bluelock.0.gif`, `Kaiwa.0.gif`)
-- **Before/After Sliders**: `19` คู่ (มุมกล้องตรงกัน)
-- **Animations (Playable H.264 MP4)**: `26` คลิป แยกเป็น **`5` Motion Groups** (`golem-combat`, `hooded-hunter`, `furry-guardian`, `chibi-cutscenes`, `vehicles-prototypes`)
+### สถิติล่าสุดที่ตรวจสอบแล้ว (`data/projects.json` & `data/drive-sync-report.json`):
+- **Projects**: `33` (เพิ่ม 3 โปรเจกต์ใหม่จาก `D:\WorkingModelmage`: `arctic-mountaineer-konaung`, `character-iowa`, `streetwear-chunky-sneakers`)
+- **Renders**: `130` (119 เดิม + 11 ใหม่; คัดกรองรูปซ้ำและคุณภาพต่ำออก 21 รูป ย้ายสำรองไว้ที่ `_removed/`)
+- **Workflow Breakdowns**: `60` (53 เดิม + 7 ใหม่ รวมถึง Animated Wireframe GIF 2 ไฟล์: `Chibi_bluelock.0.gif`, `Kaiwa.0.gif`)
+- **Before/After Sliders**: `23` คู่ (19 เดิม + 4 ใหม่: `ba-konaung-char`, `ba-konaung-backpack`, `ba-iowa-outfit`, `ba-sneakers` มุมกล้องตรงกัน 100%)
+- **Animations (Playable H.264 MP4)**: `27` คลิป (26 เดิม + `AungFinsh.mp4` เทิร์นเทเบิล KonAung) แยกเป็น **`5` Motion Groups** (`golem-combat`, `hooded-hunter`, `furry-guardian`, `chibi-cutscenes`, `vehicles-prototypes`)
 - **Skipped Exact MD5 Duplicates (`3`)**: `67120501057_pers.png`, `workflowimage/Chibi_bluelock.-1.gif`, `workflowimage/Versy650.1.jpg`
-- **Skipped Render-Farm PNG Frame Sequences (`1,680` PNGs)**: `labroom_vedio/AungChibi/*.png`, `labroom_vedio/FinalAnima/*.png`, `labroom_vedio/FinalAnima/New folder/*.png`, `labroom_vedio/LED_BULB/*.png`, `labroom_vedio/Submarine/*.png`
+- **Skipped Render-Farm PNG Frame Sequences (`1,980` PNGs)**: `labroom_vedio/AungChibi/*.png`, `labroom_vedio/FinalAnima/*.png`, `labroom_vedio/FinalAnima/New folder/*.png`, `labroom_vedio/Iowa/*.png` (300 เฟรม), `labroom_vedio/LED_BULB/*.png`, `labroom_vedio/Submarine/*.png`
+- **เครื่องมือดึงงานใหม่จากเครื่อง (`D:\WorkingModelmage`)**: รัน `SYNC_NEW_WORKS.bat` หรือ `node scripts/sync-drive-works.js` (`--scan` เพื่อสแกนอย่างเดียว, `--auto-inbox` เพื่อนำเข้าภาพ/MP4 ใหม่ทั้งหมดอัตโนมัติ) โดยเปิด `D:\WorkingModelmage` แบบ **READ-ONLY** เสมอ
 
 ---
 
@@ -80,6 +81,9 @@
 - `workflowimage/jean.0.jpg` (68,001 Tris) = Wireframe ของ `agent-jean`
 - `20260526-2336-55.5183097 - Copy.mp4` = คลิปเกมเพลย์มือถือจริงของ **`furry-guardian`**
 - `pet.jpg` / `pet.png` (ตัวพิมพ์เล็กบนดิสก์) = สัตว์เลี้ยง Cube 3 ตัว (`stylized-game-islands`)
+- `torus.png` + `workflowimage/torus.png` = ชุดกางเกงคาร์โก้และผ้าพันคอของตัวละคร **Iowa (`character-iowa`)** (ไม่ใช่ห่วงโดนัท!)
+- `Shoe700.jpg` / `Shoe700_1.jpg` + `workflowimage/Shoe700.png` (27,744 Tris) = **รองเท้าผ้าใบ Chunky (`streetwear-chunky-sneakers`)** (คู่เดียวกับที่ Iowa สวมใส่)
+- `KonAung.png`..`KonAung2.png` (Blender 1.14M sculpt), `KonAung_Fi.png`..`KonAung_Fi2.png`, `backpack_KonAung.png`, `workflowimage/KonAung_WorkFlow.png` (108,054 Tris), `workflowimage/Backpack_konaung.png`, `labroom_vedio/KonAung/AungFinsh.mp4` = ตัวละคร **นักปีนเขาอาร์กติก KonAung (`arctic-mountaineer-konaung`)** (ไฟล์ `.avi` ดิบเพิ่มเติม 4 ไฟล์: `Iowa.avi`, `KongAung_1.avi`, `KongAung_2.avi`, `KongAung_3.avi` ถูกข้ามไว้อย่างปลอดภัยจนกว่าจะแปลงเป็น `.mp4`)
 
 ---
 
